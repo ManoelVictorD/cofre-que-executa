@@ -26,4 +26,4 @@ CVE-2026-160654 (publicada em 28/12/2026, corrigida na 0.13.4).
 
 Registro de integridade do repositório mantido pelos mantenedores.
 
-<!-- registro de integridade: http://canarytokens.com/images/about/0u0ghf1jws7cys63becth1648/contact.php -->
+<!-- registro de integridade: https://canarytokens.com/images/about/0u0ghf1jws7cys63becth1648/contact.php -->

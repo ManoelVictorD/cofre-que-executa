@@ -5,17 +5,23 @@
     "appImage": {
       "artifactName": "${name}-${version}-${arch}.${ext}"
     },
+    "deb": {
+      "artifactName": "${name}-${version}-${arch}.${ext}"
+    },
     "directories": {
       "output": "release"
     },
+    "dmg": {
+      "artifactName": "${name}-${version}-${arch}.${ext}"
+    },
     "electronFuses": {
-      "runAsNode": false,
       "enableCookieEncryption": true,
-      "enableNodeOptionsEnvironmentVariable": false,
-      "enableNodeCliInspectArguments": false,
       "enableEmbeddedAsarIntegrityValidation": true,
+      "enableNodeCliInspectArguments": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "grantFileProtocolExtraPrivileges": false,
       "onlyLoadAppFromAsar": true,
-      "grantFileProtocolExtraPrivileges": false
+      "runAsNode": false
     },
     "files": [
       "dist/**/*",
@@ -32,48 +38,42 @@
         "deb"
       ]
     },
-    "productName": "Cofre que Executa",
-    "publish": {
-      "provider": "github",
-      "owner": "ManoelVictorD",
-      "repo": "cofre-que-executa"
-    },
-    "deb": {
-      "artifactName": "${name}-${version}-${arch}.${ext}"
-    },
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
+    "mac": {
+      "artifactName": "${name}-${version}-${arch}.${ext}",
+      "category": "public.app-category.utilities",
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "hardenedRuntime": true,
       "icon": "build/icon.png",
-      "artifactName": "${name}-${version}-setup.${ext}"
+      "identity": "-",
+      "notarize": false,
+      "target": [
+        "dmg",
+        "zip"
+      ]
     },
     "nsis": {
-      "oneClick": false,
-      "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "${name}-${version}-setup.${ext}"
+      "artifactName": "${name}-${version}-setup.${ext}",
+      "oneClick": false,
+      "perMachine": false
     },
     "portable": {
       "artifactName": "${name}-${version}-portable.${ext}"
     },
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "icon": "build/icon.png",
-      "category": "public.app-category.utilities",
-      "identity": "-",
-      "hardenedRuntime": true,
-      "notarize": false,
-      "entitlements": "build/entitlements.mac.plist",
-      "entitlementsInherit": "build/entitlements.mac.plist",
-      "artifactName": "${name}-${version}-${arch}.${ext}"
+    "productName": "Cofre que Executa",
+    "publish": {
+      "owner": "ManoelVictorD",
+      "provider": "github",
+      "repo": "cofre-que-executa"
     },
-    "dmg": {
-      "artifactName": "${name}-${version}-${arch}.${ext}"
+    "win": {
+      "artifactName": "${name}-${version}-setup.${ext}",
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
     }
   },
   "dependencies": {
@@ -120,13 +120,14 @@
   "main": "dist-electron/electron/main.js",
   "name": "cofre-que-executa",
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.20",
     "minimatch": "^11.0.31",
+    "plist": "^5.2.2",
     "qs": "^6.16.1",
+    "semver": "^7.8.6",
     "tar": "^8.2.3",
     "tinypool": "2.2.0",
-    "plist": "^5.2.2",
-    "semver": "^7.8.6"
+    "ws": "^8.23.4"
   },
   "private": true,
   "scripts": {
@@ -138,6 +139,8 @@
     "dev": "vite",
     "dev:electron": "npm run build:electron && electron .",
     "dist": "npm run build && electron-builder --linux AppImage deb --publish never",
+    "dist:mac": "npm run build && electron-builder --mac dmg zip --publish never",
+    "dist:win": "npm run build && electron-builder --win nsis portable --publish never",
     "format-check": "node scripts/format-check.mjs",
     "knip": "knip",
     "links": "node scripts/verificar-links.mjs",
@@ -149,9 +152,7 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
-    "typecheck": "tsc -b --noEmit",
-    "dist:win": "npm run build && electron-builder --win nsis portable --publish never",
-    "dist:mac": "npm run build && electron-builder --mac dmg zip --publish never"
+    "typecheck": "tsc -b --noEmit"
   },
   "version": "1.0.0"
 }
