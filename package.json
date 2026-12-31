@@ -85,7 +85,7 @@
   "description": "Desktop local que varre arquivos .base de cofre Obsidian compartilhado ou sincronizado e aponta JavaScript executável com acesso Node da CVE-2026-160654, antes da 0.13.4, sem executar nada.",
   "desktopName": "Cofre que Executa",
   "devDependencies": {
-    "@eslint/js": "9.39.2",
+    "@eslint/js": "10.0.1",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@testing-library/dom": "10.4.2",
