@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cofre que Executa: varredura de arquivo .base malicioso antes da consulta MCP</title>
+    <meta name="description" content="Varredura local de arquivos .base de cofre Obsidian compartilhado ou sincronizado: aponta JavaScript executável com acesso Node da CVE-2026-160654, antes da 0.13.4, sem executar nada." />
+    <!-- CSP via meta (Pages não permite header). frame-ancestors NÃO entra
+         aqui (só vale por header; geraria mensagem no console: A39);
+         framing é barrado pelo frame-buster. connect-src 'none': o app
+         não faz nenhuma requisição de rede. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+  <link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Cofre que Executa: a arquivo legítima que consultou demais, achada no log">
+<meta property="og:description" content="Varredura textual local, quarentena dos críticos, checklist de contenção e relatório de prova">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cofre que Executa", "url": "https://manoelvictord.github.io/cofre-que-executa/", "description": "Cofre que Executa", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+  <body>
+    <a class="skip-link" href="#root">Pular para o conteúdo</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
