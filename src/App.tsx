@@ -162,7 +162,7 @@ export default function App() {
         <div className="kpi"><span className="numero">{resultado.criticos}</span><span>críticos</span></div>
         <div className="kpi"><span className="numero">{resultado.altos}</span><span>altos</span></div>
         <div className="kpi"><span className="numero">{resultado.limpos}</span><span>limpos no recorte</span></div>
-        <div className="kpi"><span className="numero">{resultado.exposicao}</span><span>exposição do cofre</span></div>
+        <div className="kpi"><span className="numero">{{ critica: 'crítica', alta: 'alta', media: 'média', baixa: 'baixa' }[resultado.exposicao]}</span><span>exposição do cofre</span></div>
       </section>
 
       <div className="grade">

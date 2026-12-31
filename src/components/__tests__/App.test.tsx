@@ -87,4 +87,40 @@ describe('App Cofre que Executa', () => {
     fireEvent.click(screen.getByRole('button', { name: /Importar JSON/ }));
     await waitFor(() => expect(screen.getByText(/Estado importado do JSON/)).toBeTruthy());
   });
+
+  it('ponte desktop carrega estado salvo e salva pela ponte, sem localStorage', async () => {
+    const salvo = estadoExemplo();
+    const carregarEstado = vi.fn(async () => salvo);
+    const salvarEstado = vi.fn(async () => true);
+    window.cofreQueExecuta = {
+      carregarEstado,
+      salvarEstado,
+      infoApp: async () => ({ version: '1.0.0', platform: 'linux' }),
+    };
+    try {
+      render(<App />);
+      await waitFor(() => expect(carregarEstado).toHaveBeenCalled());
+      await waitFor(() => expect(screen.getByText('projetos-compartilhados.base')).toBeTruthy());
+      await waitFor(() => expect(salvarEstado).toHaveBeenCalled(), { timeout: 3000 });
+      expect(window.localStorage.getItem('cofre-que-executa-estado-v1')).toBeNull();
+    } finally {
+      delete window.cofreQueExecuta;
+    }
+  });
+
+  it('ponte desktop com estado ilegível não quebra a tela', async () => {
+    const carregarEstado = vi.fn(async () => ({ quebrado: true }));
+    window.cofreQueExecuta = {
+      carregarEstado,
+      salvarEstado: async () => true,
+      infoApp: async () => ({ version: '1.0.0', platform: 'linux' }),
+    };
+    try {
+      render(<App />);
+      await waitFor(() => expect(carregarEstado).toHaveBeenCalled());
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Cofre');
+    } finally {
+      delete window.cofreQueExecuta;
+    }
+  });
 });
