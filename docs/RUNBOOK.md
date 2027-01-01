@@ -1,20 +1,37 @@
-# Runbook de operação: Cofre que Executa
+# Runbook de operacao: Cofre que Executa
 
+## Subida da vitrine e do desktop
+A vitrine sobe pelo workflow `pages.yml` a cada push na main; o desktop
+Electron e empacotado pelo `release.yml` quando uma tag e cortada. Antes de
+publicar, rode `npm test` e `npm run build:web` na raiz e confira que a
+varredura do exemplo sintetico aponta o arquivo .base com JavaScript
+executavel sem executar nada. Nunca suba com o exemplo rotulado trocado por
+cofre real de terceiro.
 
-## Contexto
+## Saude e sinais
+O `uptime.yml` confere de hora em hora se a pagina responde 200 com o titulo
+e se o security.txt esta no ar. Sinal de doenca especifico: a pagina abre
+mas o esqueleto de carregamento nao sai, o que indica estado salvo ilegivel
+no armazenamento local; o comportamento correto e manter o exemplo rotulado
+e avisar, nunca apagar o estado do usuario em silencio.
 
-CVE-2026-160654, publicada em 28/12/2026: arquivo .base malicioso em cofre Obsidian compartilhado ou sincronizado executa JavaScript com acesso Node quando o cliente MCP consulta, antes da versão 0.13.4. O produto varre o conteúdo como texto, nunca executa, classifica o risco por arquivo, manda crítico e alto para a quarentena e organiza a contenção.
+## Diagnostico de incidente
+Se um .base malicioso passar sem achado, reproduza com o texto colado em
+`src/lib/core.ts` via teste, nao abrindo o cofre no Obsidian. Triagem: o
+padrao executavel esta na lista de deteccao? A versao declarada esta fora do
+recorte da CVE-2026-160654? O arquivo veio de origem compartilhada ou
+sincronizada? Registre causa raiz no CHANGELOG antes de corrigir.
 
-Fonte e data: CVE-2026-160654, publicada em 28/12/2026, conforme análise de mercado de 28/12/2026; recorte registrado em 31/12/2026. Recorte declarado: o produto trabalha só com o que a fonte publica; o que a fonte não publica entra como não publicado, nunca como zero inventado. Frescor com validade declarada e gate que falha ao vencer, para ninguém usar regra vencida sem perceber.
+## Rollback
+Rollback da vitrine e reverter o commit na main e deixar o Pages republicar a
+versao anterior; rollback do desktop e retirar a release defeituosa e
+republicar a anterior com SBOM e atestacao. Estado local cifrado nao muda de
+formato em rollback: versao anterior precisa ler o estado gravado ou avisar
+sem apagar.
 
-## Regras do produto
-
-Padrões textuais com peso declarado: processo filho, acesso Node, código dinâmico, sistema de arquivos, rede, importação dinâmica, fórmula e script embutido, com linha e trecho apontados. Extensão .base e origem compartilhada ou sincronizada aumentam os pontos. Risco crítico, alto, médio ou limpo, exposição do cofre combinando versão, cliente MCP e arquivos, cenários de atualização, quarentena e pausa do MCP, checklist de contenção, relatório de prova e exportação CSV e JSON. Versão não reconhecida é tratada como vulnerável.
-
-## Stack e operação
-
-Aplicativo desktop Electron com renderer React e TypeScript, núcleo puro em src/lib/core.ts, validação Zod no renderer e no processo principal, IPC protegido, estado local cifrado na demonstração web e arquivo local no desktop, demonstração pública no GitHub Pages sem nenhuma requisição de rede. Custo zero, código aberto MIT, português do Brasil, sem coleta de dado pessoal, sem segredo em código e sem rede desnecessária. Estados de carregamento, vazio e erro são tratados na interface; entrada extrema não quebra o fluxo e erro aparece em linguagem comum.
-
-## Verificação
-
-Testes automatizados, cobertura com piso medido, mutação dirigida quando o modelo a traz, fuzz de entradas, lint, typecheck, gate visual com console silencioso e acessibilidade, orçamento de performance e CI completo no GitHub. Detalhe executável em docs/MATRIZ-TESTES.md e vereditos em docs/ESPECIALISTAS.md.
+## Escalacao e contatos
+Mantenedor unico: Manoel Victor Duarte, pelo GitHub do repositorio e pelo
+canal de vulnerabilidade do SECURITY.md. Falha de deteccao de .base
+executavel escala no mesmo dia, porque o produto existe para pegar esse
+arquivo antes da consulta MCP; qualquer outro defeito entra na fila normal
+com prazo registrado.
